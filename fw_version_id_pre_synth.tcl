@@ -34,7 +34,11 @@ proc set_top_generics {} {
     set datetime_hex [string_to_hex $datetime_str]
 
     # Get GIT repo version description and convert to hex numbers:
-    set git_version [exec git describe --abbrev=6 --dirty --always --tags]
+    if {[info exists ::env(git_version)]} {
+      set git_version $::env(git_version)
+    } else {
+      set git_version [exec git describe --abbrev=6 --dirty --always --tags]
+    }
     puts " git version: $git_version"
     set git_hex [string_to_hex $git_version]
     #set git_hex [string_to_hex ABCDEF]
