@@ -1,7 +1,7 @@
 ###############################################################
 # Include PSI packaging commands
 ###############################################################
-source ../../../../TCL/PsiIpPackage/PsiIpPackage.tcl
+source ../../../../CAS_LIB_FW_TCL/PsiIpPackage/PsiIpPackage.tcl
 namespace import -force psi::ip_package::latest::*
 
 ###############################################################
@@ -27,7 +27,7 @@ add_sources_relative { \
 
 #PSI Common
 add_lib_relative \
-  "../../../../VHDL/psi_common/hdl" \
+  "../../../../CAS_LIB_FW_VHDL/psi_common/hdl" \
   { \
     psi_common_array_pkg.vhd \
     psi_common_math_pkg.vhd \
